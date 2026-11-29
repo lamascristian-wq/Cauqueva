@@ -34,10 +34,9 @@ SECRET_KEY = os.environ.get(
 # CAMBIO: en tu PC sigue en True; en Render ponés DEBUG=0 y se apaga.
 DEBUG = os.environ.get("DEBUG", "1") == "1"
 
-# CAMBIO: hosts permitidos. El de Render se agrega solo con la variable
-# RENDER_EXTERNAL_HOSTNAME, que Render define automáticamente.
-ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
-CSRF_TRUSTED_ORIGINS = []
+
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".vercel.app"]
+CSRF_TRUSTED_ORIGINS = ["https://*.vercel.app"]
 
 RENDER_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 if RENDER_HOST:
@@ -101,10 +100,10 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': dj_database_url.config(
         default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
-        conn_max_age=600,
-        conn_health_checks=True,
+        conn_max_age=0,            # CAMBIO: sin conexiones persistentes
     )
 }
+DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True  # CAMBIO: necesario con el pooler
 
 
 # Password validation

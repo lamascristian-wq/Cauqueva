@@ -63,8 +63,8 @@ class MateriaPrimaForm(forms.ModelForm):
 
     precio_unitario = forms.DecimalField(
         label="Precio por Kg ($)",
-        required=False,
-        min_value=Decimal("0"),
+        required=True,
+        min_value=Decimal("0.01"),
         max_digits=10,
         decimal_places=2,
         widget=forms.NumberInput(attrs={
@@ -92,7 +92,6 @@ class MateriaPrimaForm(forms.ModelForm):
         fields = [
             "nombre",
             "variedad",
-            "precio_referencia",
             "descripcion",
             "stock_minimo"
         ]
@@ -181,6 +180,14 @@ class MateriaPrimaForm(forms.ModelForm):
             )
 
         return minimo
+    
+    def save(self, commit=True):
+        materia = super().save(commit=False)
+        # El precio de referencia es el precio por Kg cargado en el formulario
+        materia.precio_referencia = self.cleaned_data["precio_unitario"]
+        if commit:
+            materia.save()
+        return materia
 
 
 class MovimientoStockForm(forms.ModelForm):

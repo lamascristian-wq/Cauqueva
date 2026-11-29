@@ -139,7 +139,7 @@
                     <div>
                         <label for="{{ formulario.precio_unitario.id_for_label }}"
                                class="block text-sm font-medium text-[#0F1E2F] mb-1">
-                            {{ formulario.precio_unitario.label }}
+                            {{ formulario.precio_unitario.label }} <span class="text-terracota">*</span>
                         </label>
 
                         {{ formulario.precio_unitario }}
@@ -148,8 +148,6 @@
                             <p class="text-xs text-terracota mt-1">{{ e }}</p>
                         {% endfor %}
                     </div>
-
-                </div>
 
                 <p class="text-xs text-gray-500 mt-3">
                     Si ingresás una cantidad inicial, el sistema generará automáticamente
